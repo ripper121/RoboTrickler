@@ -31,7 +31,7 @@ void showDialog(lv_obj_t *dialog)
 
     if ((activeDialog != NULL) && (activeDialog != dialog))
     {
-        lv_obj_add_flag(activeDialog, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(activeDialog, true);
     }
 
     if (dialogBackdrop == NULL)
@@ -39,7 +39,7 @@ void showDialog(lv_obj_t *dialog)
         dialogBackdrop = lv_obj_create(ui_Screen1);
         lv_obj_set_size(dialogBackdrop, lv_pct(100), lv_pct(100));
         lv_obj_set_align(dialogBackdrop, LV_ALIGN_CENTER);
-        lv_obj_clear_flag(dialogBackdrop, LV_OBJ_FLAG_SCROLLABLE);
+        lv_obj_set_scrollable(dialogBackdrop, false);
         lv_obj_set_style_bg_color(dialogBackdrop, lv_color_hex(0x000000), LV_PART_MAIN);
         // Keep the backdrop opaque. A translucent full-screen object forces
         // LVGL to render the page below every dialog as well, which exhausts
@@ -52,9 +52,9 @@ void showDialog(lv_obj_t *dialog)
 
     activeDialog = dialog;
     lv_obj_move_to_index(dialogBackdrop, -1);
-    lv_obj_clear_flag(dialogBackdrop, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(dialogBackdrop, false);
     lv_obj_move_to_index(dialog, -1);
-    lv_obj_clear_flag(dialog, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(dialog, false);
 }
 
 void closeDialog(lv_obj_t **dialog, bool deleteAfterClose)
@@ -66,7 +66,7 @@ void closeDialog(lv_obj_t **dialog, bool deleteAfterClose)
 
     if ((dialogBackdrop != NULL) && (*dialog == activeDialog))
     {
-        lv_obj_add_flag(dialogBackdrop, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(dialogBackdrop, true);
         activeDialog = NULL;
     }
 
@@ -80,7 +80,7 @@ void closeDialog(lv_obj_t **dialog, bool deleteAfterClose)
     }
     else
     {
-        lv_obj_add_flag(*dialog, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(*dialog, true);
     }
     lvglUnlock();
 }
@@ -113,7 +113,7 @@ void disableTouchGestures()
     if (lvglLock())
     {
         lv_obj_t *tabViewContent = lv_tabview_get_content(ui_TabView);
-        lv_obj_clear_flag(tabViewContent, LV_OBJ_FLAG_SCROLLABLE);
+        lv_obj_set_scrollable(tabViewContent, false);
         lv_obj_set_scroll_dir(tabViewContent, LV_DIR_NONE);
         lv_obj_set_scrollbar_mode(tabViewContent, LV_SCROLLBAR_MODE_OFF);
         lvglUnlock();
@@ -152,7 +152,7 @@ void setProfileTabEnabled(bool enabled)
         if (enabled)
         {
             lv_obj_remove_state(control, LV_STATE_DISABLED);
-            lv_obj_clear_flag(control, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_set_hidden(control, false);
         }
         else
         {
@@ -160,7 +160,7 @@ void setProfileTabEnabled(bool enabled)
             if ((control == ui_ButtonIncreaseTargetWeight) ||
                 (control == ui_ButtonDecreaseTargetWeight))
             {
-                lv_obj_add_flag(control, LV_OBJ_FLAG_HIDDEN);
+                lv_obj_set_hidden(control, true);
             }
         }
     }
@@ -182,11 +182,11 @@ void setProfileTabEnabled(bool enabled)
         }
         if (enabled)
         {
-            lv_obj_clear_flag(tabLabel, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_set_hidden(tabLabel, false);
         }
         else
         {
-            lv_obj_add_flag(tabLabel, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_set_hidden(tabLabel, true);
         }
     }
     lvglUnlock();
@@ -239,13 +239,13 @@ void updateProfileActionButtonVisibility()
     {
         if (isCalibrationProfile())
         {
-            lv_obj_add_flag(ui_ButtonProfileDelete, LV_OBJ_FLAG_HIDDEN);
-            lv_obj_add_flag(ui_ButtonProfileTune, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_set_hidden(ui_ButtonProfileDelete, true);
+            lv_obj_set_hidden(ui_ButtonProfileTune, true);
         }
         else
         {
-            lv_obj_clear_flag(ui_ButtonProfileDelete, LV_OBJ_FLAG_HIDDEN);
-            lv_obj_clear_flag(ui_ButtonProfileTune, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_set_hidden(ui_ButtonProfileDelete, false);
+            lv_obj_set_hidden(ui_ButtonProfileTune, false);
         }
         lvglUnlock();
     }

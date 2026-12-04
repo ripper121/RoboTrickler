@@ -4,26 +4,16 @@
 from __future__ import annotations
 
 import argparse
-import os
 import subprocess
 from pathlib import Path
 
 from partition_layout import require_partition
+from esp32_tools import find_esp32_tool
 
 
 SKETCH_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_DATA_DIR = SKETCH_DIR / "data"
 DEFAULT_OUTPUT = SKETCH_DIR.parent / "build" / "littlefs.bin"
-DEFAULT_MKLITTLEFS = (
-    Path(os.environ.get("LOCALAPPDATA", ""))
-    / "Arduino15"
-    / "packages"
-    / "esp32"
-    / "tools"
-    / "mklittlefs"
-    / "4.0.2-db0513a"
-    / "mklittlefs.exe"
-)
 
 LITTLEFS_SIZE = require_partition("spiffs").size
 
@@ -32,7 +22,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR, help=f"Default: {DEFAULT_DATA_DIR}")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT, help=f"Default: {DEFAULT_OUTPUT}")
-    parser.add_argument("--mklittlefs", type=Path, default=DEFAULT_MKLITTLEFS, help=f"Default: {DEFAULT_MKLITTLEFS}")
+    parser.add_argument("--mklittlefs", type=Path, help="Default: newest installed ESP32 mklittlefs.")
     parser.add_argument("--size", default=hex(LITTLEFS_SIZE), help=f"LittleFS partition size. Default: {hex(LITTLEFS_SIZE)}")
     return parser.parse_args()
 
@@ -45,7 +35,7 @@ def main() -> None:
     args = parse_args()
     data_dir = args.data_dir.resolve()
     output = args.output.resolve()
-    mklittlefs = args.mklittlefs.resolve()
+    mklittlefs = args.mklittlefs.resolve() if args.mklittlefs else find_esp32_tool("mklittlefs", "mklittlefs.exe")
     size = parse_size(args.size)
 
     if not data_dir.is_dir():

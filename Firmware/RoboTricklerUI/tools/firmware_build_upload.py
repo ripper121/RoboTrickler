@@ -14,6 +14,9 @@ import uuid
 from pathlib import Path
 from urllib import error, request
 
+from esp32_tools import find_esp32_tool
+from lvgl_compat import apply_lvgl_compat
+
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 
@@ -39,16 +42,6 @@ DEFAULT_UPDATE_URL = "http://robo-trickler.local/update"
 DEFAULT_BOARD = "esp32:esp32:esp32"
 DEFAULT_FLASH_SIZE = "8MB"
 PARTITION_SCHEME_ENV = "RTUI_PARTITION_SCHEME"
-DEFAULT_ESPTOOL = (
-    Path(os.environ.get("LOCALAPPDATA", ""))
-    / "Arduino15"
-    / "packages"
-    / "esp32"
-    / "tools"
-    / "esptool_py"
-    / "5.3.1"
-    / "esptool.exe"
-)
 DEFAULT_CONFIGURATION = (
     "JTAGAdapter=default,"
     "PSRAM=disabled,"
@@ -112,8 +105,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--esptool",
         type=Path,
-        default=DEFAULT_ESPTOOL,
-        help=f"Path to esptool.exe. Default: {DEFAULT_ESPTOOL}",
+        help="Path to esptool.exe. Default: newest installed ESP32 esptool.",
     )
     parser.add_argument(
         "--full",
@@ -172,8 +164,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--compile-timeout",
         type=int,
-        default=600,
-        help="Compile timeout in seconds. Default: 600",
+        default=1800,
+        help="Compile timeout in seconds. Default: 1800",
     )
     return parser.parse_args()
 
@@ -631,6 +623,7 @@ def main() -> int:
 
     try:
         os.environ.pop(PARTITION_SCHEME_ENV, None)
+        esptool_path = args.esptool.resolve() if args.esptool else find_esp32_tool("esptool_py", "esptool.exe")
 
         config = load_arduino_config()
         build_dir = resolve_build_dir(config, args.build_dir)
@@ -640,6 +633,7 @@ def main() -> int:
         elif args.skip_compile:
             bin_path = find_firmware_bin(build_dir)
         else:
+            apply_lvgl_compat(USER_LIBRARIES / "lvgl")
             board_descriptor = build_descriptor(config, args.error)
             if args.cli:
                 bin_path = run_cli_compile(args.cli_path.resolve(), build_dir, board_descriptor, args.compile_timeout)
@@ -648,7 +642,7 @@ def main() -> int:
 
         littlefs_path = build_littlefs_image(build_dir, args.compile_timeout)
         merged_path = build_merged_image(
-            args.esptool.resolve(),
+            esptool_path,
             build_dir,
             bin_path,
             littlefs_path,
@@ -669,7 +663,7 @@ def main() -> int:
             flash_serial(
                 args.port,
                 args.baud,
-                args.esptool.resolve(),
+                esptool_path,
                 build_dir,
                 bin_path,
                 littlefs_path,

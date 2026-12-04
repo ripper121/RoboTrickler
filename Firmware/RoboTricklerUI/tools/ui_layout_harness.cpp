@@ -105,7 +105,7 @@ static void auditButtons(lv_obj_t *root, bool segmented = false)
             require(area.x1 >= clip.x1 && area.x2 <= clip.x2 && area.y1 >= clip.y1 && area.y2 <= clip.y2,
                     "button clipped by ancestor");
         }
-        require(!lv_obj_has_flag(button, LV_OBJ_FLAG_PRESS_LOCK), "button press lock prevents cancellation");
+        require(!lv_obj_is_press_lock(button), "button press lock prevents cancellation");
         for (uint32_t i = 0; i < lv_obj_get_child_count(button); ++i)
         {
             auto label = lv_obj_get_child(button, i);
@@ -192,17 +192,17 @@ int main(int argc, char **argv)
     require(lv_obj_has_state(ui_ButtonIncreaseTargetWeight, LV_STATE_DISABLED) &&
             lv_obj_has_state(ui_ButtonDecreaseTargetWeight, LV_STATE_DISABLED) &&
             lv_obj_has_state(ui_ButtonAddWeightCycle, LV_STATE_DISABLED) &&
-            lv_obj_has_flag(ui_ButtonIncreaseTargetWeight, LV_OBJ_FLAG_HIDDEN) &&
-            lv_obj_has_flag(ui_ButtonDecreaseTargetWeight, LV_OBJ_FLAG_HIDDEN) &&
-            !lv_obj_has_flag(ui_ButtonAddWeightCycle, LV_OBJ_FLAG_HIDDEN) &&
+            lv_obj_is_hidden(ui_ButtonIncreaseTargetWeight) &&
+            lv_obj_is_hidden(ui_ButtonDecreaseTargetWeight) &&
+            !lv_obj_is_hidden(ui_ButtonAddWeightCycle) &&
             lv_obj_get_width(ui_ButtonAddWeightCycle) ==
                 lv_obj_get_content_width(ui_TabPageTrickler),
             "run must replace target editors with a disabled message row");
     require(std::strcmp(lv_label_get_text(ui_LabelAddWeightCycle),
                         "Delta: -- - --") == 0,
             "trickle plan placeholder text");
-    require(lv_obj_has_flag(profileTabLabel, LV_OBJ_FLAG_HIDDEN) &&
-            lv_obj_has_flag(infoTabLabel, LV_OBJ_FLAG_HIDDEN),
+    require(lv_obj_is_hidden(profileTabLabel) &&
+            lv_obj_is_hidden(infoTabLabel),
             "run must hide disabled tab captions");
     pointerAt(x, y, true); pointerAt(x, y, false);
     require(actionCount == before, "disabled control must not activate");
@@ -321,8 +321,8 @@ int main(int argc, char **argv)
         }
         lv_tabview_set_active(ui_TabView, 2, LV_ANIM_OFF);
         lv_label_set_text(ui_LabelScaleProtocol, german ? "Waage: Sartorius" : "Scale: Sartorius");
-        lv_obj_clear_flag(ui_ButtonSyncFlashToSd, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_clear_flag(ui_ButtonSyncSdToFlash, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(ui_ButtonSyncFlashToSd, false);
+        lv_obj_set_hidden(ui_ButtonSyncSdToFlash, false);
         auditButtons(ui_TabPageInfo);
         require(lv_obj_get_width(ui_ButtonScaleProtocol) == 220,
                 "scale selector restored width");

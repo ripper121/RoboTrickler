@@ -63,6 +63,7 @@ COMMANDS = {
             value("--build-dir", "Compiled artifact directory", "Firmware/build"),
             value("--output-dir", "USB-Flash package directory", "Firmware/USB-Flash"),
             toggle("--prod", "Production build with clean build directory"),
+            value("--compile-timeout", "Compile timeout in seconds", "1800"),
             toggle("--pdf", "Generate PDF manual"),
             toggle("--flash", "Flash a connected device after packaging"),
         ),
@@ -93,7 +94,7 @@ COMMANDS = {
             toggle("--skip-compile", "Upload an existing binary without compiling"),
             value("--timeout", "HTTP upload timeout in seconds", "120"),
             value("--reboot-timeout", "Web-server reboot timeout in seconds", "60"),
-            value("--compile-timeout", "Compile timeout in seconds", "600"),
+            value("--compile-timeout", "Compile timeout in seconds", "1800"),
         ),
     ),
     "filesystem": ToolCommand(

@@ -115,11 +115,11 @@ static void setWifiQrHidden(bool hidden)
   {
     if (hidden)
     {
-      lv_obj_add_flag(wifiQrObject, LV_OBJ_FLAG_HIDDEN);
+      lv_obj_set_hidden(wifiQrObject, true);
     }
     else
     {
-      lv_obj_clear_flag(wifiQrObject, LV_OBJ_FLAG_HIDDEN);
+      lv_obj_set_hidden(wifiQrObject, false);
       lv_obj_move_foreground(wifiQrObject);
     }
   }
@@ -127,11 +127,11 @@ static void setWifiQrHidden(bool hidden)
   {
     if (hidden)
     {
-      lv_obj_add_flag(wifiQrHintLabel, LV_OBJ_FLAG_HIDDEN);
+      lv_obj_set_hidden(wifiQrHintLabel, true);
     }
     else
     {
-      lv_obj_clear_flag(wifiQrHintLabel, LV_OBJ_FLAG_HIDDEN);
+      lv_obj_set_hidden(wifiQrHintLabel, false);
       lv_obj_move_foreground(wifiQrHintLabel);
     }
   }
@@ -173,7 +173,7 @@ static void ensureWifiQrObject()
   lv_obj_add_event_cb(wifiQrObject, drawWifiQr_event_cb, LV_EVENT_DRAW_MAIN_END, NULL);
   lv_obj_add_event_cb(wifiQrObject, hideWifiQr_event_cb, LV_EVENT_CLICKED, NULL);
   lv_obj_add_event_cb(ui_PanelPageInfo, showWifiQrFromLog_event_cb, LV_EVENT_CLICKED, NULL);
-  lv_obj_add_flag(wifiQrObject, LV_OBJ_FLAG_HIDDEN);
+  lv_obj_set_hidden(wifiQrObject, true);
 
   wifiQrHintLabel = lv_label_create(ui_PanelPageInfo);
   lv_label_set_text(wifiQrHintLabel, langText("wifi_qr_click_to_hide"));
@@ -184,7 +184,7 @@ static void ensureWifiQrObject()
   lv_obj_set_style_pad_ver(wifiQrHintLabel, 2, LV_PART_MAIN);
   lv_obj_set_style_radius(wifiQrHintLabel, 4, LV_PART_MAIN);
   lv_obj_align_to(wifiQrHintLabel, wifiQrObject, LV_ALIGN_OUT_BOTTOM_MID, 0, 6);
-  lv_obj_add_flag(wifiQrHintLabel, LV_OBJ_FLAG_HIDDEN);
+  lv_obj_set_hidden(wifiQrHintLabel, true);
 }
 
 void updateWifiSetupQrCode()

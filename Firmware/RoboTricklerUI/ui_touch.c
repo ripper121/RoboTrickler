@@ -14,7 +14,7 @@ void prepareTouchButton(lv_obj_t *button)
         touchButtonStyleInitialized = true;
     }
     // Match the LVGL example: sliding outside cancels the original click.
-    lv_obj_clear_flag(button, LV_OBJ_FLAG_PRESS_LOCK);
+    lv_obj_set_press_lock(button, false);
     lv_obj_add_style(button, &touchButtonStyle, LV_PART_MAIN);
 }
 

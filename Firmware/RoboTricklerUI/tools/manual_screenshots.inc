@@ -64,8 +64,8 @@ static void renderManualScreenshots()
     ui_ButtonMessageNo = nullptr;
 
     lv_label_set_text(ui_LabelProfile, "calibrate");
-    lv_obj_add_flag(ui_ButtonProfileTune, LV_OBJ_FLAG_HIDDEN);
-    lv_obj_add_flag(ui_ButtonProfileDelete, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(ui_ButtonProfileTune, true);
+    lv_obj_set_hidden(ui_ButtonProfileDelete, true);
     savePreview("touch_calibrate.ppm");
     lv_tabview_set_active(ui_TabView, 0, LV_ANIM_OFF);
     std::snprintf(message, sizeof(message), "%s37.500 gn", langText("msg_create_profile_prompt"));
@@ -83,8 +83,8 @@ static void renderManualScreenshots()
     lv_label_set_text(ui_LabelScaleProtocol, "Waage: G&G");
     lv_label_set_text(ui_LabelLog, "Robo-Trickler v2.15 // strenuous.dev\nSpeicher: SD-Karte\nWLAN verbunden\n192.168.178.50");
     lv_obj_add_state(ui_ButtonWifi, LV_STATE_CHECKED);
-    lv_obj_clear_flag(ui_ButtonSyncFlashToSd, LV_OBJ_FLAG_HIDDEN);
-    lv_obj_clear_flag(ui_ButtonSyncSdToFlash, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(ui_ButtonSyncFlashToSd, false);
+    lv_obj_set_hidden(ui_ButtonSyncSdToFlash, false);
     savePreview("touch_info.ppm");
     presentDialog(langText("msg_sync_flash_to_sd_confirm"), UI_FONT_LARGE,
                   lv_color_white(), true, UI_SYMBOL_COPY);

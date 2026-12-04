@@ -69,8 +69,8 @@ static lv_obj_t *createDialogButtonBase(lv_obj_t *parent, int x, int y, int widt
   lv_obj_set_x(button, x);
   lv_obj_set_y(button, y);
   lv_obj_set_align(button, LV_ALIGN_CENTER);
-  lv_obj_add_flag(button, LV_OBJ_FLAG_SCROLL_ON_FOCUS);
-  lv_obj_clear_flag(button, LV_OBJ_FLAG_SCROLLABLE);
+  lv_obj_set_scroll_on_focus(button, true);
+  lv_obj_set_scrollable(button, false);
   lv_obj_add_event_cb(button, eventCb, LV_EVENT_CLICKED, NULL);
   return button;
 }
@@ -109,8 +109,8 @@ static lv_obj_t *createDialogPanel()
   lv_obj_set_width(panel, lv_pct(90));
   lv_obj_set_height(panel, lv_pct(90));
   lv_obj_set_align(panel, LV_ALIGN_CENTER);
-  lv_obj_add_flag(panel, LV_OBJ_FLAG_HIDDEN);
-  lv_obj_clear_flag(panel, LV_OBJ_FLAG_SCROLLABLE);
+  lv_obj_set_hidden(panel, true);
+  lv_obj_set_scrollable(panel, false);
   return panel;
 }
 
@@ -148,7 +148,7 @@ static lv_obj_t *createDialogValueLabel(lv_obj_t *parent, int y)
   lv_obj_set_style_border_width(label, 2, LV_PART_MAIN);
   prepareTouchLabel(label);
   lv_obj_set_y(label, y);
-  lv_obj_clear_flag(label, LV_OBJ_FLAG_SCROLLABLE);
+  lv_obj_set_scrollable(label, false);
   return label;
 }
 
@@ -191,7 +191,7 @@ static void createMessageDialog()
   lv_obj_set_style_border_width(messageViewport, 0, LV_PART_MAIN);
   lv_obj_set_style_bg_opa(messageViewport, LV_OPA_TRANSP, LV_PART_MAIN);
   lv_obj_set_scroll_dir(messageViewport, LV_DIR_VER);
-  lv_obj_clear_flag(messageViewport, LV_OBJ_FLAG_SCROLL_CHAIN);
+  lv_obj_set_scroll_chain(messageViewport, false);
   ui_LabelMessages = lv_label_create(messageViewport);
   lv_obj_set_width(ui_LabelMessages, lv_pct(100));
   lv_obj_set_height(ui_LabelMessages, LV_SIZE_CONTENT);
@@ -216,7 +216,7 @@ static void presentDialog(const char *message, const lv_font_t *font,
     ensureNoButton();
     lv_obj_set_x(ui_ButtonMessageOk, -64);
     lv_label_set_text_static(ui_LabelMessageOk, actionSymbol);
-    lv_obj_clear_flag(ui_ButtonMessageNo, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(ui_ButtonMessageNo, false);
   }
   else
   {
@@ -224,7 +224,7 @@ static void presentDialog(const char *message, const lv_font_t *font,
     // any confirm-box layout it may still carry.
     if (ui_ButtonMessageNo != NULL)
     {
-      lv_obj_add_flag(ui_ButtonMessageNo, LV_OBJ_FLAG_HIDDEN);
+      lv_obj_set_hidden(ui_ButtonMessageNo, true);
     }
     lv_obj_set_x(ui_ButtonMessageOk, 0);
     lv_label_set_text_static(ui_LabelMessageOk, UI_SYMBOL_OK);
@@ -395,7 +395,7 @@ bool isProfileTuneDialogOpen()
     if (lvglLock())
     {
         open = ui_PanelProfileTune != NULL &&
-               !lv_obj_has_flag(ui_PanelProfileTune, LV_OBJ_FLAG_HIDDEN);
+               !lv_obj_is_hidden(ui_PanelProfileTune);
         lvglUnlock();
     }
     return open;
@@ -508,13 +508,13 @@ static void layoutProfileTuneDialog(bool stepsMode)
         lv_obj_set_width(profileTuneTestButton, UI_DIALOG_ACTION_WIDTH);
         lv_obj_set_x(profileTuneTestButton, UI_DIALOG_ACTION_X);
         lv_obj_set_y(profileTuneTestButton, UI_DIALOG_ENTRY_Y);
-        lv_obj_clear_flag(profileTuneStepSizeButton, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_clear_flag(profileTuneTestButton, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(profileTuneStepSizeButton, false);
+        lv_obj_set_hidden(profileTuneTestButton, false);
     }
     else
     {
-        lv_obj_add_flag(profileTuneStepSizeButton, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_add_flag(profileTuneTestButton, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(profileTuneStepSizeButton, true);
+        lv_obj_set_hidden(profileTuneTestButton, true);
     }
 }
 

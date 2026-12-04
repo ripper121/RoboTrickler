@@ -1,7 +1,7 @@
 /*
 Legacy Arduino IDE 1.8.19
 
-Boards-Manager esp32 - Espressif Systems version 3.3.11
+Boards-Manager esp32 - Espressif Systems version 3.3.12
 
 Tools
 Board: "ESP32 Dev Module"

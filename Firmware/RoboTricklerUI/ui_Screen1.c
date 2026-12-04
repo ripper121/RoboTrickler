@@ -8,7 +8,7 @@
 void ui_Screen1_screen_init(void)
 {
 ui_Screen1 = lv_obj_create(NULL);
-lv_obj_clear_flag( ui_Screen1, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_scrollable(ui_Screen1, false);    /// Flags
 
 ui_TabView = lv_tabview_create(ui_Screen1);
 lv_tabview_set_tab_bar_position(ui_TabView, LV_DIR_TOP);
@@ -16,13 +16,13 @@ lv_tabview_set_tab_bar_size(ui_TabView, UI_TOUCH_TARGET_SIZE);
 lv_obj_set_width( ui_TabView, lv_pct(100));
 lv_obj_set_height( ui_TabView, lv_pct(100));
 lv_obj_set_align( ui_TabView, LV_ALIGN_CENTER );
-lv_obj_clear_flag( ui_TabView, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_scrollable(ui_TabView, false);    /// Flags
 lv_obj_set_style_text_font(lv_tabview_get_tab_bar(ui_TabView), UI_FONT_NORMAL, LV_PART_MAIN);
 
 
 ui_TabPageTrickler = lv_tabview_add_tab(ui_TabView, "Trickler");
 lv_obj_set_style_pad_all(ui_TabPageTrickler, UI_TOUCH_GAP, LV_PART_MAIN);
-lv_obj_clear_flag( ui_TabPageTrickler, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_scrollable(ui_TabPageTrickler, false);    /// Flags
 lv_obj_set_scroll_dir(ui_TabPageTrickler, LV_DIR_VER);
 lv_obj_set_style_text_font(ui_TabPageTrickler, UI_FONT_LARGE, LV_PART_MAIN);
 
@@ -32,7 +32,7 @@ lv_obj_set_width( ui_PanelTarget, lv_pct(100));
 lv_obj_set_x( ui_PanelTarget, 0 );
 lv_obj_set_y( ui_PanelTarget, -2 * UI_ROW_PITCH );
 lv_obj_set_align( ui_PanelTarget, LV_ALIGN_CENTER );
-lv_obj_clear_flag( ui_PanelTarget, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_scrollable(ui_PanelTarget, false);    /// Flags
 
 ui_LabelTarget = lv_label_create(ui_PanelTarget);
 lv_obj_set_x( ui_LabelTarget, 0 );
@@ -40,7 +40,7 @@ lv_obj_set_y( ui_LabelTarget, 0 );
 lv_obj_set_align( ui_LabelTarget, LV_ALIGN_CENTER );
 lv_label_set_long_mode(ui_LabelTarget, LV_LABEL_LONG_CLIP);
 lv_label_set_text_static(ui_LabelTarget,"0.000");
-lv_obj_clear_flag( ui_LabelTarget, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_scrollable(ui_LabelTarget, false);    /// Flags
 
 ui_ButtonToggleTrickler = lv_btn_create(ui_TabPageTrickler);
 lv_obj_set_height( ui_ButtonToggleTrickler, UI_TOUCH_TARGET_SIZE);
@@ -48,8 +48,8 @@ lv_obj_set_width( ui_ButtonToggleTrickler, lv_pct(100));
 lv_obj_set_x( ui_ButtonToggleTrickler, 0 );
 lv_obj_set_y( ui_ButtonToggleTrickler, UI_ROW_PITCH );
 lv_obj_set_align( ui_ButtonToggleTrickler, LV_ALIGN_CENTER );
-lv_obj_add_flag( ui_ButtonToggleTrickler, LV_OBJ_FLAG_SCROLL_ON_FOCUS );   /// Flags
-lv_obj_clear_flag( ui_ButtonToggleTrickler, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_scroll_on_focus(ui_ButtonToggleTrickler, true);   /// Flags
+lv_obj_set_scrollable(ui_ButtonToggleTrickler, false);    /// Flags
 lv_obj_set_style_bg_color(ui_ButtonToggleTrickler, lv_color_hex(0x00FF00), LV_PART_MAIN);
 lv_obj_set_style_text_color(ui_ButtonToggleTrickler, lv_color_black(), LV_PART_MAIN);
 
@@ -65,8 +65,8 @@ lv_obj_set_height( ui_ButtonAddWeightCycle, UI_TOUCH_TARGET_SIZE);
 lv_obj_set_x( ui_ButtonAddWeightCycle, 0 );
 lv_obj_set_y( ui_ButtonAddWeightCycle, -UI_ROW_PITCH );
 lv_obj_set_align( ui_ButtonAddWeightCycle, LV_ALIGN_CENTER );
-lv_obj_add_flag( ui_ButtonAddWeightCycle, LV_OBJ_FLAG_SCROLL_ON_FOCUS );   /// Flags
-lv_obj_clear_flag( ui_ButtonAddWeightCycle, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_scroll_on_focus(ui_ButtonAddWeightCycle, true);   /// Flags
+lv_obj_set_scrollable(ui_ButtonAddWeightCycle, false);    /// Flags
 
 ui_LabelAddWeightCycle = lv_label_create(ui_ButtonAddWeightCycle);
 lv_obj_set_align( ui_LabelAddWeightCycle, LV_ALIGN_CENTER );
@@ -79,8 +79,8 @@ lv_obj_set_width( ui_ButtonIncreaseTargetWeight, 148);
 lv_obj_set_x( ui_ButtonIncreaseTargetWeight, -156 );
 lv_obj_set_y( ui_ButtonIncreaseTargetWeight, -UI_ROW_PITCH );
 lv_obj_set_align( ui_ButtonIncreaseTargetWeight, LV_ALIGN_CENTER );
-lv_obj_add_flag( ui_ButtonIncreaseTargetWeight, LV_OBJ_FLAG_SCROLL_ON_FOCUS );   /// Flags
-lv_obj_clear_flag( ui_ButtonIncreaseTargetWeight, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_scroll_on_focus(ui_ButtonIncreaseTargetWeight, true);   /// Flags
+lv_obj_set_scrollable(ui_ButtonIncreaseTargetWeight, false);    /// Flags
 
 ui_LabelIncreaseTargetWeight = lv_label_create(ui_ButtonIncreaseTargetWeight);
 lv_obj_set_align( ui_LabelIncreaseTargetWeight, LV_ALIGN_CENTER );
@@ -94,8 +94,8 @@ lv_obj_set_width( ui_ButtonDecreaseTargetWeight, 148);
 lv_obj_set_x( ui_ButtonDecreaseTargetWeight, 156 );
 lv_obj_set_y( ui_ButtonDecreaseTargetWeight, -UI_ROW_PITCH );
 lv_obj_set_align( ui_ButtonDecreaseTargetWeight, LV_ALIGN_CENTER );
-lv_obj_add_flag( ui_ButtonDecreaseTargetWeight, LV_OBJ_FLAG_SCROLL_ON_FOCUS );   /// Flags
-lv_obj_clear_flag( ui_ButtonDecreaseTargetWeight, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_scroll_on_focus(ui_ButtonDecreaseTargetWeight, true);   /// Flags
+lv_obj_set_scrollable(ui_ButtonDecreaseTargetWeight, false);    /// Flags
 
 ui_LabelDecreaseTargetWeight = lv_label_create(ui_ButtonDecreaseTargetWeight);
 lv_obj_set_x( ui_LabelDecreaseTargetWeight, 0 );
@@ -111,7 +111,7 @@ lv_obj_set_width( ui_PanelTricklerWeight, lv_pct(100));
 lv_obj_set_x( ui_PanelTricklerWeight, 0 );
 lv_obj_set_y( ui_PanelTricklerWeight, 0 );
 lv_obj_set_align( ui_PanelTricklerWeight, LV_ALIGN_CENTER );
-lv_obj_clear_flag( ui_PanelTricklerWeight, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_scrollable(ui_PanelTricklerWeight, false);    /// Flags
 
 ui_LabelTricklerWeight = lv_label_create(ui_PanelTricklerWeight);
 lv_obj_set_x( ui_LabelTricklerWeight, 0 );
@@ -119,7 +119,7 @@ lv_obj_set_y( ui_LabelTricklerWeight, 0 );
 lv_obj_set_align( ui_LabelTricklerWeight, LV_ALIGN_CENTER );
 lv_label_set_long_mode(ui_LabelTricklerWeight, LV_LABEL_LONG_CLIP);
 lv_label_set_text_static(ui_LabelTricklerWeight,"-.-");
-lv_obj_clear_flag( ui_LabelTricklerWeight, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_scrollable(ui_LabelTricklerWeight, false);    /// Flags
 
 ui_PanelInfo = lv_obj_create(ui_TabPageTrickler);
 lv_obj_set_height( ui_PanelInfo, UI_TOUCH_TARGET_SIZE);
@@ -127,7 +127,7 @@ lv_obj_set_width( ui_PanelInfo, lv_pct(100));
 lv_obj_set_x( ui_PanelInfo, 0 );
 lv_obj_set_y( ui_PanelInfo, 2 * UI_ROW_PITCH );
 lv_obj_set_align( ui_PanelInfo, LV_ALIGN_CENTER );
-lv_obj_clear_flag( ui_PanelInfo, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_scrollable(ui_PanelInfo, false);    /// Flags
 lv_obj_set_style_text_font(ui_PanelInfo, UI_FONT_NORMAL, LV_PART_MAIN);
 
 ui_LabelInfo = lv_label_create(ui_PanelInfo);
@@ -137,12 +137,12 @@ lv_obj_set_align( ui_LabelInfo, LV_ALIGN_CENTER );
 lv_label_set_text(ui_LabelInfo,"Robo-Trickler // strenuous.dev");
 lv_label_set_long_mode(ui_LabelInfo, LV_LABEL_LONG_MODE_DOTS);
 lv_obj_set_style_text_align(ui_LabelInfo, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN);
-lv_obj_clear_flag( ui_LabelInfo, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_scrollable(ui_LabelInfo, false);    /// Flags
 
 ui_TabPageProfile = lv_tabview_add_tab(ui_TabView, "Profile");
 lv_obj_set_style_pad_hor(ui_TabPageProfile, UI_TOUCH_GAP, LV_PART_MAIN);
 lv_obj_set_style_pad_ver(ui_TabPageProfile, 4, LV_PART_MAIN);
-lv_obj_clear_flag( ui_TabPageProfile, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_scrollable(ui_TabPageProfile, false);    /// Flags
 lv_obj_set_style_text_font(ui_TabPageProfile, UI_FONT_LARGE, LV_PART_MAIN);
 
 ui_PanelProfile = lv_obj_create(ui_TabPageProfile);
@@ -150,7 +150,7 @@ lv_obj_set_style_pad_all(ui_PanelProfile, UI_PROFILE_ACTION_PADDING, LV_PART_MAI
 lv_obj_set_height( ui_PanelProfile, UI_PROFILE_CENTER_HEIGHT);
 lv_obj_set_width( ui_PanelProfile, lv_pct(100));
 lv_obj_set_align( ui_PanelProfile, LV_ALIGN_CENTER );
-lv_obj_clear_flag( ui_PanelProfile, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_scrollable(ui_PanelProfile, false);    /// Flags
 
 ui_LabelProfile = lv_label_create(ui_PanelProfile);
 lv_obj_set_width( ui_LabelProfile, 280);
@@ -165,8 +165,8 @@ lv_obj_set_width( ui_ButtonProfileTune, UI_PROFILE_ACTION_SIZE);
 lv_obj_set_height( ui_ButtonProfileTune, UI_PROFILE_ACTION_SIZE);
 lv_obj_set_x( ui_ButtonProfileTune, 0);
 lv_obj_set_align( ui_ButtonProfileTune, LV_ALIGN_LEFT_MID );
-lv_obj_add_flag( ui_ButtonProfileTune, LV_OBJ_FLAG_SCROLL_ON_FOCUS );   /// Flags
-lv_obj_clear_flag( ui_ButtonProfileTune, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_scroll_on_focus(ui_ButtonProfileTune, true);   /// Flags
+lv_obj_set_scrollable(ui_ButtonProfileTune, false);    /// Flags
 lv_obj_set_style_bg_color(ui_ButtonProfileTune, lv_color_hex(0xFF9900), LV_PART_MAIN);
 lv_obj_set_style_text_color(ui_ButtonProfileTune, lv_color_black(), LV_PART_MAIN);
 
@@ -181,8 +181,8 @@ lv_obj_set_width( ui_ButtonProfileDelete, UI_PROFILE_ACTION_SIZE);
 lv_obj_set_height( ui_ButtonProfileDelete, UI_PROFILE_ACTION_SIZE);
 lv_obj_set_x( ui_ButtonProfileDelete, 0);
 lv_obj_set_align( ui_ButtonProfileDelete, LV_ALIGN_RIGHT_MID );
-lv_obj_add_flag( ui_ButtonProfileDelete, LV_OBJ_FLAG_SCROLL_ON_FOCUS );   /// Flags
-lv_obj_clear_flag( ui_ButtonProfileDelete, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_scroll_on_focus(ui_ButtonProfileDelete, true);   /// Flags
+lv_obj_set_scrollable(ui_ButtonProfileDelete, false);    /// Flags
 lv_obj_set_style_bg_color(ui_ButtonProfileDelete, lv_color_hex(0xFF0000), LV_PART_MAIN);
 lv_obj_set_style_text_color(ui_ButtonProfileDelete, lv_color_black(), LV_PART_MAIN);
 
@@ -196,8 +196,8 @@ ui_ButtonProfilePrev = lv_btn_create(ui_TabPageProfile);
 lv_obj_set_height( ui_ButtonProfilePrev, UI_PROFILE_NAV_HEIGHT);
 lv_obj_set_width( ui_ButtonProfilePrev, lv_pct(100));
 lv_obj_set_align( ui_ButtonProfilePrev, LV_ALIGN_TOP_MID );
-lv_obj_add_flag( ui_ButtonProfilePrev, LV_OBJ_FLAG_SCROLL_ON_FOCUS );   /// Flags
-lv_obj_clear_flag( ui_ButtonProfilePrev, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_scroll_on_focus(ui_ButtonProfilePrev, true);   /// Flags
+lv_obj_set_scrollable(ui_ButtonProfilePrev, false);    /// Flags
 
 ui_LabelProfilePrev = lv_label_create(ui_ButtonProfilePrev);
 lv_obj_set_align( ui_LabelProfilePrev, LV_ALIGN_CENTER );
@@ -209,8 +209,8 @@ ui_ButtonProfileNext = lv_btn_create(ui_TabPageProfile);
 lv_obj_set_height( ui_ButtonProfileNext, UI_PROFILE_NAV_HEIGHT);
 lv_obj_set_width( ui_ButtonProfileNext, lv_pct(100));
 lv_obj_set_align( ui_ButtonProfileNext, LV_ALIGN_BOTTOM_MID );
-lv_obj_add_flag( ui_ButtonProfileNext, LV_OBJ_FLAG_SCROLL_ON_FOCUS );   /// Flags
-lv_obj_clear_flag( ui_ButtonProfileNext, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_scroll_on_focus(ui_ButtonProfileNext, true);   /// Flags
+lv_obj_set_scrollable(ui_ButtonProfileNext, false);    /// Flags
 
 ui_LabelProfileNext = lv_label_create(ui_ButtonProfileNext);
 lv_obj_set_align( ui_LabelProfileNext, LV_ALIGN_CENTER );
@@ -220,7 +220,7 @@ lv_obj_set_style_text_font(ui_LabelProfileNext, UI_FONT_LARGE, LV_PART_MAIN);
 
 ui_TabPageInfo = lv_tabview_add_tab(ui_TabView, "Info");
 lv_obj_set_style_pad_all(ui_TabPageInfo, UI_TOUCH_GAP, LV_PART_MAIN);
-lv_obj_clear_flag( ui_TabPageInfo, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_scrollable(ui_TabPageInfo, false);    /// Flags
 
 ui_PanelPageInfo = lv_obj_create(ui_TabPageInfo);
 lv_obj_set_style_pad_all(ui_PanelPageInfo, 0, LV_PART_MAIN);
@@ -228,7 +228,7 @@ lv_obj_set_style_border_width(ui_PanelPageInfo, 0, LV_PART_MAIN);
 lv_obj_set_width( ui_PanelPageInfo, lv_pct(100));
 lv_obj_set_height( ui_PanelPageInfo, lv_pct(100));
 lv_obj_set_align( ui_PanelPageInfo, LV_ALIGN_CENTER );
-lv_obj_clear_flag( ui_PanelPageInfo, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_scrollable(ui_PanelPageInfo, false);    /// Flags
 lv_obj_set_scrollbar_mode(ui_PanelPageInfo, LV_SCROLLBAR_MODE_OFF);
 
 ui_LabelLog = lv_label_create(ui_PanelPageInfo);
@@ -244,10 +244,11 @@ lv_obj_set_height( ui_ButtonWifi, UI_TOUCH_TARGET_SIZE);
 lv_obj_set_x( ui_ButtonWifi, 228 );
 lv_obj_set_y( ui_ButtonWifi, 0 );
 lv_obj_set_align( ui_ButtonWifi, LV_ALIGN_BOTTOM_LEFT );
-lv_obj_add_flag( ui_ButtonWifi, LV_OBJ_FLAG_CHECKABLE | LV_OBJ_FLAG_SCROLL_ON_FOCUS );
-lv_obj_clear_flag( ui_ButtonWifi, LV_OBJ_FLAG_SCROLLABLE );
-lv_obj_set_style_bg_color(ui_ButtonWifi, lv_color_hex(0x505050), LV_PART_MAIN | LV_STATE_DEFAULT);
-lv_obj_set_style_bg_color(ui_ButtonWifi, lv_color_hex(0x219653), LV_PART_MAIN | LV_STATE_CHECKED);
+lv_obj_set_checkable(ui_ButtonWifi, true);
+lv_obj_set_scroll_on_focus(ui_ButtonWifi, true);
+lv_obj_set_scrollable(ui_ButtonWifi, false);
+lv_obj_set_style_bg_color(ui_ButtonWifi, lv_color_hex(0x505050), (lv_style_selector_t)LV_PART_MAIN | (lv_style_selector_t)LV_STATE_DEFAULT);
+lv_obj_set_style_bg_color(ui_ButtonWifi, lv_color_hex(0x219653), (lv_style_selector_t)LV_PART_MAIN | (lv_style_selector_t)LV_STATE_CHECKED);
 
 ui_LabelWifi = lv_label_create(ui_ButtonWifi);
 lv_obj_set_align( ui_LabelWifi, LV_ALIGN_CENTER );
@@ -260,8 +261,8 @@ lv_obj_set_height( ui_ButtonScaleProtocol, UI_TOUCH_TARGET_SIZE);
 lv_obj_set_x( ui_ButtonScaleProtocol, 0 );
 lv_obj_set_y( ui_ButtonScaleProtocol, 0 );
 lv_obj_set_align( ui_ButtonScaleProtocol, LV_ALIGN_BOTTOM_LEFT );
-lv_obj_add_flag( ui_ButtonScaleProtocol, LV_OBJ_FLAG_SCROLL_ON_FOCUS );   /// Flags
-lv_obj_clear_flag( ui_ButtonScaleProtocol, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_scroll_on_focus(ui_ButtonScaleProtocol, true);   /// Flags
+lv_obj_set_scrollable(ui_ButtonScaleProtocol, false);    /// Flags
 
 ui_LabelScaleProtocol = lv_label_create(ui_ButtonScaleProtocol);
 lv_obj_set_width( ui_LabelScaleProtocol, lv_pct(100));
@@ -277,8 +278,9 @@ lv_obj_set_height( ui_ButtonSyncFlashToSd, UI_TOUCH_TARGET_SIZE);
 lv_obj_set_x( ui_ButtonSyncFlashToSd, 280 );
 lv_obj_set_y( ui_ButtonSyncFlashToSd, 0 );
 lv_obj_set_align( ui_ButtonSyncFlashToSd, LV_ALIGN_BOTTOM_LEFT );
-lv_obj_add_flag( ui_ButtonSyncFlashToSd, LV_OBJ_FLAG_HIDDEN | LV_OBJ_FLAG_SCROLL_ON_FOCUS );   /// Flags
-lv_obj_clear_flag( ui_ButtonSyncFlashToSd, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_hidden(ui_ButtonSyncFlashToSd, true);
+lv_obj_set_scroll_on_focus(ui_ButtonSyncFlashToSd, true);   /// Flags
+lv_obj_set_scrollable(ui_ButtonSyncFlashToSd, false);    /// Flags
 
 ui_LabelSyncFlashToSd = lv_label_create(ui_ButtonSyncFlashToSd);
 lv_obj_set_align( ui_LabelSyncFlashToSd, LV_ALIGN_CENTER );
@@ -291,8 +293,9 @@ lv_obj_set_height( ui_ButtonSyncSdToFlash, UI_TOUCH_TARGET_SIZE);
 lv_obj_set_x( ui_ButtonSyncSdToFlash, 332 );
 lv_obj_set_y( ui_ButtonSyncSdToFlash, 0 );
 lv_obj_set_align( ui_ButtonSyncSdToFlash, LV_ALIGN_BOTTOM_LEFT );
-lv_obj_add_flag( ui_ButtonSyncSdToFlash, LV_OBJ_FLAG_HIDDEN | LV_OBJ_FLAG_SCROLL_ON_FOCUS );   /// Flags
-lv_obj_clear_flag( ui_ButtonSyncSdToFlash, LV_OBJ_FLAG_SCROLLABLE );    /// Flags
+lv_obj_set_hidden(ui_ButtonSyncSdToFlash, true);
+lv_obj_set_scroll_on_focus(ui_ButtonSyncSdToFlash, true);   /// Flags
+lv_obj_set_scrollable(ui_ButtonSyncSdToFlash, false);    /// Flags
 
 ui_LabelSyncSdToFlash = lv_label_create(ui_ButtonSyncSdToFlash);
 lv_obj_set_align( ui_LabelSyncSdToFlash, LV_ALIGN_CENTER );

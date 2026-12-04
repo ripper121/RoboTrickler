@@ -12,7 +12,6 @@ from pathlib import Path
 
 SKETCH_DIR = Path(__file__).resolve().parent.parent
 ARDUINO_JSON = SKETCH_DIR / ".vscode" / "arduino.json"
-ESP32_CORE_VERSION = "3.3.11"
 DEFAULT_PARTITION_SCHEME = "default_8MB"
 PARTITION_SCHEME_ENV = "RTUI_PARTITION_SCHEME"
 
@@ -48,14 +47,27 @@ def selected_partitions_csv() -> Path:
     if scheme == "custom":
         path = SKETCH_DIR / "partitions.csv"
     else:
-        path = (
+        core_root = (
             Path(os.environ.get("LOCALAPPDATA", ""))
             / "Arduino15"
             / "packages"
             / "esp32"
             / "hardware"
             / "esp32"
-            / ESP32_CORE_VERSION
+        )
+        # Arduino selects the newest installed core. Compare numeric version
+        # components so 3.3.12 sorts after 3.3.9, and ignore incomplete installs.
+        cores = sorted(
+            (core for core in core_root.glob("*")
+             if (core / "platform.txt").is_file()
+             and all(part.isdigit() for part in core.name.split("."))),
+            key=lambda core: tuple(int(part) for part in core.name.split(".")),
+            reverse=True,
+        )
+        if not cores:
+            raise FileNotFoundError(f"No installed ESP32 Arduino core found in {core_root}")
+        path = (
+            cores[0]
             / "tools"
             / "partitions"
             / f"{scheme}.csv"

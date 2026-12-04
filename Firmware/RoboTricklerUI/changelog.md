@@ -48,10 +48,14 @@ For errors or questions, [contact us](https://shop.strenuous.dev/contact).
 - Browser USB installer at [ripper121.github.io/RoboTrickler](https://ripper121.github.io/RoboTrickler/) with release selection and English/German SD-card instructions. Its build verifies consistency of release images; a GitHub Pages workflow refreshes the available releases.
 - `tools/tools.py` as a common launcher for firmware, release, filesystem, manual, and profile tools.
 - Native LVGL layout verification and reproducible manual screenshots, including a local web preview with illustrative device responses.
+- Regression tests for SDK tool discovery, production build settings, and repeatable LVGL compatibility fixes.
 - Optional `display.rotate180` configuration. When enabled, the firmware applies the matching display orientation and touch calibration at startup. Existing configurations without the new `display` object remain valid and default to the normal orientation.
 
 ### Changed
 
+- Updated ESP32 Arduino core from 3.3.11 to 3.3.12 and LVGL from 9.5.0 to 9.6.0. Migrated the RGB565 configuration and object-flag APIs while retaining the 24 KiB LVGL pool, enabled widgets, and fonts.
+- Build tooling discovers installed ESP32 partition tables, esptool, and mklittlefs instead of pinning their versions. Firmware and release builds default to a 1800-second compile timeout, configurable with `--compile-timeout`.
+- Production USB packages disable both application debugging and ESP32 core logging. Updated IDE include paths, build instructions, and touchscreen verification results for the new dependencies.
 - Trickler and tuning controls use 44-pixel touch targets and 8-pixel spacing. Profile navigation buttons are 88 pixels high, with a larger central profile/action row.
 - The tuning-mode selector is at the top, Save/Close stay at the bottom, and Step tuning places the `1`/`10`/`100` increment selector beside the blue motor-test triangle directly below the step count. The map-entry selector is on the next row.
 - Save uses a green disk icon and Cancel a red cross. Confirmation dialogs use action symbols for OK, create, copy and delete; long text scrolls above fixed buttons. Compact Flash/SD icons open confirmations that spell out the copy direction.
@@ -68,6 +72,9 @@ For errors or questions, [contact us](https://shop.strenuous.dev/contact).
 
 ### Fixed
 
+- Blank and invalid scale-stream lines no longer consume measurement attempts; only successfully parsed numbers count toward the limit. Two seconds without a valid weight trigger a timeout, preventing an endless loop on invalid input.
+- Fixed release image generation after ESP32 core upgrades by removing the hardcoded 3.3.11 partition-table path.
+- Fixed native LVGL audit failures caused by deprecated color-depth and pool-expansion settings. Version-checked LVGL 9.6.0 source fixes remove zero-circle-cache comparison and style-selector warnings without suppressing diagnostics or increasing memory use; firmware builds and the native audit reapply them after library reinstalls.
 - Invalid `config.txt` is preserved as `config.cor.txt` before defaults are written; an older recovery copy is replaced. Corrupt profile recovery likewise replaces the matching `.cor.txt` consistently on SD and LittleFS.
 - Interrupted configuration/profile replacements can recover their backups when filesystems are mounted. Failed file writes no longer report a successful upload.
 - Synchronized runtime state, weight snapshots and dialog flags reduce conflicting operations and duplicate completion handling across tasks.

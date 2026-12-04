@@ -158,13 +158,13 @@ void updateFilesystemSyncControls()
   {
     if (showControls)
     {
-      lv_obj_clear_flag(ui_ButtonSyncFlashToSd, LV_OBJ_FLAG_HIDDEN);
-      lv_obj_clear_flag(ui_ButtonSyncSdToFlash, LV_OBJ_FLAG_HIDDEN);
+      lv_obj_set_hidden(ui_ButtonSyncFlashToSd, false);
+      lv_obj_set_hidden(ui_ButtonSyncSdToFlash, false);
     }
     else
     {
-      lv_obj_add_flag(ui_ButtonSyncFlashToSd, LV_OBJ_FLAG_HIDDEN);
-      lv_obj_add_flag(ui_ButtonSyncSdToFlash, LV_OBJ_FLAG_HIDDEN);
+      lv_obj_set_hidden(ui_ButtonSyncFlashToSd, true);
+      lv_obj_set_hidden(ui_ButtonSyncSdToFlash, true);
     }
 
     lv_label_set_text_static(ui_LabelSyncFlashToSd, LV_SYMBOL_DOWNLOAD);

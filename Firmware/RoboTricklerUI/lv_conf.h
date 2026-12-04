@@ -1,8 +1,8 @@
 /**
  * @file lv_conf.h
- * Robo-Trickler configuration for LVGL 9.5.
+ * Robo-Trickler configuration for LVGL 9.6.
  *
- * Based on the official LVGL v9.5.0 lv_conf_template.h.
+ * Based on the official LVGL v9.6.0 lv_conf_template.h.
  */
 
 #ifndef LV_CONF_H
@@ -17,7 +17,7 @@
    COLOR SETTINGS
  *====================*/
 
-#define LV_COLOR_DEPTH 16
+#define LV_COLOR_FORMAT_DEFAULT LV_COLOR_FORMAT_RGB565
 
 /*=========================
    STDLIB WRAPPER SETTINGS
@@ -36,7 +36,6 @@
 
 #if LV_USE_STDLIB_MALLOC == LV_STDLIB_BUILTIN
 #define LV_MEM_SIZE (24U * 1024U)
-#define LV_MEM_POOL_EXPAND_SIZE 0
 #define LV_MEM_ADR 0
 #if LV_MEM_ADR == 0
 #undef LV_MEM_POOL_INCLUDE
@@ -251,10 +250,10 @@
 #define LV_USE_GLTF 0
 #define LV_USE_VECTOR_GRAPHIC 0
 #define LV_USE_THORVG_INTERNAL 0
-#define LV_USE_THORVG_EXTERNAL 0
+#define LV_USE_THORVG 0
 #define LV_USE_NANOVG 0
 #define LV_USE_LZ4_INTERNAL 0
-#define LV_USE_LZ4_EXTERNAL 0
+#define LV_USE_LZ4 0
 #define LV_USE_SVG 0
 #define LV_USE_FFMPEG 0
 

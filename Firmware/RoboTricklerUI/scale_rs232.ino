@@ -446,9 +446,18 @@ void readWeight()
   char stableUnit[WEIGHT_UNIT_LEN] = "";
 
   serialFlush();
+  unsigned long lastValidReadTime = millis();
 
-  for (int attempt = 0; (stableCount < stableTarget) && (attempt < maxAttempts); attempt++)
+  for (int attempt = 0; (stableCount < stableTarget) && (attempt < maxAttempts);)
   {
+    // Empty/invalid lines do not consume measurement attempts, but must not
+    // keep the loop alive forever when the scale sends no numeric values.
+    if ((millis() - lastValidReadTime) >= SCALE_SERIAL_WAIT_MS)
+    {
+      timeout = true;
+      break;
+    }
+
     timeout = requestScaleWeight();
     if (timeout)
     {
@@ -466,8 +475,12 @@ void readWeight()
     char candidateUnit[WEIGHT_UNIT_LEN] = "";
     if (!readScaleLine(&candidateWeight, &candidateDecimalPlaces, candidateUnit, sizeof(candidateUnit)))
     {
+      delay(1);
       continue;
     }
+
+    attempt++;
+    lastValidReadTime = millis();
 
     // "Stable" means two consecutive readings equal at the display precision,
     // using the same weightsEqual() tolerance the state machine compares with.

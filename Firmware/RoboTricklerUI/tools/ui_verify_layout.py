@@ -12,6 +12,8 @@ import re
 import subprocess
 import tempfile
 
+from lvgl_compat import apply_lvgl_compat
+
 ROOT = Path(__file__).resolve().parent.parent
 AUDIT = Path(tempfile.gettempdir()) / "rtui_touch_audit"
 LVGL = Path.home() / "Documents/Arduino/libraries/lvgl"
@@ -34,6 +36,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manual", action="store_true", help="Render German manual screenshots with illustrative data")
     args = parser.parse_args()
+    apply_lvgl_compat(LVGL)
     AUDIT.mkdir(parents=True, exist_ok=True)
     dialogs = (ROOT / "ui_dialogs.ino").read_text(encoding="utf-8")
     helpers = (ROOT / "display_helpers.ino").read_text(encoding="utf-8")

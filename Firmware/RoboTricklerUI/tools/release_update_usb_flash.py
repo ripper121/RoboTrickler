@@ -81,7 +81,7 @@ def parse_args() -> argparse.Namespace:
         dest="prod",
         action="store_true",
         help=(
-            "Production build: clean the build directory and force DEBUG 0 for the build."
+            "Production build: clean the build directory and disable application and core debug logging."
         ),
     )
     parser.add_argument(
@@ -97,6 +97,10 @@ def parse_args() -> argparse.Namespace:
         dest="flash",
         action="store_true",
         help="After building the package, run flash.bat to flash a connected device.",
+    )
+    parser.add_argument(
+        "--compile-timeout", type=int, default=1800,
+        help="Compile timeout in seconds (default: 1800).",
     )
     return parser.parse_args()
 
@@ -203,17 +207,19 @@ def restore_compile_options(original: str | None) -> None:
     print(f"Restored {COMPILE_OPTIONS_FILE.name}", flush=True)
 
 
-def compile_firmware(build_dir: Path) -> None:
+def compile_firmware(build_dir: Path, prod: bool = False, compile_timeout: int = 1800) -> None:
     require_file(FIRMWARE_BUILD_UPLOAD_SCRIPT, "compile script")
     print("Running firmware_build_upload.py --cli...", flush=True)
     command = [
         sys.executable,
         str(FIRMWARE_BUILD_UPLOAD_SCRIPT),
         "--cli",
-        "--error",
+        "--automatic-debug-level" if prod else "--error",
         "--compile-only",
         "--build-dir",
         str(build_dir),
+        "--compile-timeout",
+        str(compile_timeout),
     ]
     subprocess.run(
         command,
@@ -345,7 +351,7 @@ def main() -> int:
             clean_build_directory(build_dir)
         clean_generated_outputs(output_dir)
         regenerate_littlefs(build_dir)
-        compile_firmware(build_dir)
+        compile_firmware(build_dir, args.prod, args.compile_timeout)
         copy_package_files(build_dir, output_dir)
         validate_merged_image(output_dir)
         if args.prod:

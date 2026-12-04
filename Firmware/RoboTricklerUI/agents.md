@@ -1,7 +1,7 @@
 
 1. **Check for an existing ESP-IDF solution before writing new code**  
    Review the example code of these paths first:
-   - `C:\Users\ripper121\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.11\libraries` look yourself for the Espressif ESP32 core VERSION
+   - `C:\Users\ripper121\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\libraries` verify the installed Espressif ESP32 core version in `platform.txt`
    - `C:\Users\ripper121\Documents\Arduino\libraries`
    - `C:\Users\ripper121\Documents\GitHub\RoboTrickler\Doc\esp-idf-en-v5.5.5`
 
@@ -53,7 +53,7 @@ rg -n '\b[a-z]+_[a-z_]+_event_cb\b' *.ino
 
 Then validate contracts/data and rebuild: confirm SD JSON parses
 (`python -c "import json,glob; [json.load(open(f,encoding='utf-8')) for f in glob.glob('SD-Files/**/*.json',recursive=True)]"`)
-and compile with `python tools/compile_upload.py --cli --error --compile-only`.
+and compile with `python tools/firmware_build_upload.py --cli --error --compile-only`.
 
 ## SD file rules
 
@@ -118,9 +118,38 @@ illustrative data only; screenshots must not depend on a connected device.
 
 ## Compile check
 
-This workspace uses Arduino IDE 1.8.x with Espressif ESP32 core `3.3.11`.
+This workspace uses Espressif ESP32 Arduino core `3.3.12` and LVGL `9.6.0`.
+Verify the installed versions in the core's `platform.txt` and
+`C:\Users\ripper121\Documents\Arduino\libraries\lvgl\library.properties`.
 
-Its preferred to use "compile_upload.py --cli --error --compile-only".
+The preferred compile check uses Arduino CLI:
+
+```powershell
+python tools/firmware_build_upload.py --cli --error --compile-only
+```
+
+For a build without ESP32 core logging, keep `DEBUG 0` in `compile_options.h`
+and replace `--error` with `--automatic-debug-level`.
+
+For a complete clean production USB-Flash package, use:
+
+```powershell
+python tools/release_update_usb_flash.py --prod
+```
+
+Production packaging disables application and ESP32 core debug logging. Both
+build scripts default to a 1800-second compile timeout; override it with
+`--compile-timeout` when necessary. ESP32 partition tables and packaging tools
+are discovered from the installed Arduino packages instead of pinned versions.
+
+After LVGL upgrades, also run `python tools/ui_verify_layout.py` to check layout,
+touch targets, text fit, and memory usage against the installed library.
+
+Both build entry points automatically apply the narrowly scoped LVGL 9.6.0
+source fixes in `tools/lvgl_compat.py` to the installed library. They retain the
+zero circle-cache setting and add explicit style-selector casts without
+suppressing warnings. The helper is idempotent, skips other versions and rejects
+unexpected source content. Run `python tools/test_lvgl_compat.py` to verify it.
 
 The same board settings are mirrored in `.vscode/arduino.json`.
 
@@ -128,7 +157,7 @@ The same board settings are mirrored in `.vscode/arduino.json`.
 
 Legacy Arduino IDE 1.8.19
 
-Boards-Manager esp32 - Espressif Systems version 3.3.11
+Boards-Manager esp32 - Espressif Systems version 3.3.12
 
 Tools
 Board: "ESP32 Dev Module"

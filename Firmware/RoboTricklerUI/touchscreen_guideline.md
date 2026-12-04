@@ -187,15 +187,18 @@ this design does not use. Adjacent tabs form one conventional segmented row.
 | Localization | Test shipped English/German strings and long profile names; preserve language keys and storage/HTTP contracts. |
 | Resource limits | Reuse LVGL buttons, labels, containers and shared styles; keep 24 KiB pool, fonts and enabled widgets unchanged. |
 
-The installed ESP32 core (3.3.11), LVGL (9.5.0), local button/tabview/label/style/
-scrolling examples, TFT touch integration and ESP-IDF LCD example index were
-reviewed. Existing LVGL facilities supply the needed behavior; no new widget,
+The configuration targets ESP32 Arduino core 3.3.12 and LVGL 9.6.0. The LVGL
+migration was checked against the installed 9.6 configuration template, migration
+guide and per-flag object APIs. The display uses explicit RGB565; the 24 KiB pool,
+enabled widgets and fonts are retained. The deprecated zero-sized pool expansion
+setting was removed, and generic flag calls were migrated to per-flag setters
+and getters. Existing LVGL facilities supply the needed behavior; no new widget,
 input driver, screen framework or image asset is needed. The scroll viewport is
 one temporary container, destroyed with its message dialog.
 
 ## Verification
 
-`python tools/ui_verify_layout.py` passed using the installed LVGL 9.5.0 and
+`python tools/ui_verify_layout.py` passed using the installed LVGL 9.6.0 and
 32-bit MSVC. The harness compiles the actual `ui.c`, `ui_Screen1.c`, `ui_touch.c`
 and extracts the current dialog factory bodies, avoiding a separately maintained
 mock layout. Hardware callbacks only increment counters. It checks all three
@@ -206,28 +209,37 @@ button separation, button text fit, release-only activation, slide into a
 gap/neighbor cancellation, disabled target edits, modal blocking, long-message
 scrolling with fixed actions, and allocation recovery over twenty message-dialog
 lifecycles. Generated PNG previews in `%TEMP%/rtui_touch_audit`
-were visually inspected for the main screen, Info, profile, German tuning and
-long confirmation message.
+were visually inspected for the main screen, German tuning and long confirmation
+message after the 9.6.0 migration.
 
 The native harness uses one circle-cache entry because MSVC rejects LVGL's
 zero-length GCC cache array; this override exists only in its generated config.
 It retains the 24 KiB configured pool and enabled widgets. The monitor reported
-21,748 managed bytes, an 18,280-byte peak and 13,524 bytes after dialogs closed.
+21,744 managed bytes, a 19,132-byte peak and 14,240 bytes after dialogs closed.
 The opaque modal backdrop prevents LVGL from also drawing the covered page, and
 dialogs free synchronously so a result message cannot overlap the previous dialog.
 Fixed Tune-button symbols use LVGL's background-symbol support, following its
 spinbox example, which removes seven child-label objects. Redundant button
 opacity and inherited-font/alignment properties are also omitted. The largest
-free block during the Profile-to-Tune draw path is 4,384 bytes.
+free block during the Profile-to-Tune draw path is 3,492 bytes.
 These are native harness measurements, not ESP32 runtime heap measurements.
 The default blue was darkened for small white labels; bright green/red/orange
 buttons retain black content. Existing red cancel and green save conventions
 are preserved, with each action expanded to nearly half the tuning dialog width.
 
-Firmware compile and image generation passed with
-`python tools/firmware_build_upload.py --cli --error --compile-only`; the older `tools/compile_upload.py` named in `agents.md` is not
-present. SD JSON parse validation and `git diff --check` passed. `lv_conf.h` is
-unchanged. No device flash or electrical-standard certification was performed.
+Firmware compile and image generation passed with ESP32 Arduino core 3.3.12 using
+`python tools/firmware_build_upload.py --cli --automatic-debug-level --compile-only`
+and `DEBUG 0`. SD JSON parse validation and `git diff --check` passed. The LVGL
+configuration was migrated to 9.6.0 with the same 24 KiB pool and widget selection.
+The build-tool regression tests in `tools/test_build_tools.py` check installed
+tool version discovery, production logging selection and timeout forwarding.
+`tools/lvgl_compat.py` reapplies the LVGL 9.6.0 zero-cache comparison and style
+selector fixes after library reinstalls. Firmware builds and the native audit
+invoke it automatically; no warning categories are suppressed. Its source/version
+guards and repeatability are covered by `tools/test_lvgl_compat.py`.
+Production USB packaging is available through
+`python tools/release_update_usb_flash.py --prod`; clean builds default to a
+1800-second timeout. No device flash or electrical-standard certification was performed.
 Native LVGL rendering can verify pixel bounds, text fit, state and synthetic
 pointer behavior. It cannot establish actual finger accuracy, panel contrast,
 Wi-Fi timing or ESP32 peak heap usage.
