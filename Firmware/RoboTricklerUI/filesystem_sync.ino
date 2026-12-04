@@ -125,7 +125,9 @@ bool syncConfigAndProfiles(fs::FS &source, fs::FS &destination, int &copiedFiles
         profileDirectory.close();
         return false;
       }
-      if (!profileName.endsWith(".bak") && !profileName.endsWith(".sync.tmp"))
+      const char *filename = profilePath + 10;
+      if (!isMacMetadataFilename(filename) &&
+          !profileName.endsWith(".bak") && !profileName.endsWith(".sync.tmp"))
       {
         if (!copyFilesystemFile(source, destination, profilePath))
         {

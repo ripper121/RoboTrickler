@@ -1141,7 +1141,9 @@ void scanProfileDirectory(const char *directory, byte &profileCounter, byte &inv
       {
         fileName = fileName.substring(slashIndex + 1);
       }
-      bool isProfileCandidate = fileName.endsWith(".txt") && (fileName.indexOf(".cor") == -1);
+      bool isProfileCandidate = !isMacMetadataFilename(fileName.c_str()) &&
+                                fileName.endsWith(".txt") &&
+                                (fileName.indexOf(".cor") == -1);
       if (isProfileCandidate && isValidProfileFile(file.path()))
       {
         String filename = fileName;

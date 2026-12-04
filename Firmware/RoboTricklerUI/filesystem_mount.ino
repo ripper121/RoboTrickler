@@ -3,6 +3,16 @@ bool activeFilesystemAvailable()
   return filesystemActive && (activeFs != NULL);
 }
 
+// macOS writes AppleDouble sidecars next to files on FAT volumes. They are
+// metadata, not user files, and must never be parsed or synchronized as
+// profiles. .DS_Store is included for the same reason.
+bool isMacMetadataFilename(const char *filename)
+{
+  return filename &&
+         (((filename[0] == '.') && (filename[1] == '_')) ||
+          (strcmp(filename, ".DS_Store") == 0));
+}
+
 bool filesystemLock()
 {
   return (filesystemMutex != NULL) &&
