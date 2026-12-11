@@ -44,6 +44,7 @@ For errors or questions, [contact us](https://shop.strenuous.dev/contact).
 - On-device tuning of `general.trickleMapLimitFactor` from `0.010` to `1.000`, with a default of `0.650`. Changing the factor or weight per revolution recalculates Stepper 1 map entries; step counts explicitly edited in the same tuning session take precedence.
 - Factor support in generated profiles, the web profile editor, translations, and profile-creation tools; bundled compact `min` profile.
 - Step-tuning motor test using the selected entry's motor, speed and direction with the unsaved step count. The test runs outside the LVGL callback, disables repeat activation while active, and is cancelled when the dialog closes.
+- `unit` in `GET /getTricklerState`: the unit the scale last reported, `"g"` or `"gn"`, or `""` if the scale sends none. Target and weight are in this unit, so API clients can check or convert before `POST /setTarget`.
 - `trickle` in `GET /getTricklerState`: `0` for inactive operation, `1` for running/waiting, and `2` for finished while waiting for the charge to be removed. `running` remains true in states `1` and `2`.
 - Browser USB installer at [ripper121.github.io/RoboTrickler](https://ripper121.github.io/RoboTrickler/) with release selection and English/German SD-card instructions. Its build verifies consistency of release images; a GitHub Pages workflow refreshes the available releases.
 - `tools/tools.py` as a common launcher for firmware, release, filesystem, manual, and profile tools.
