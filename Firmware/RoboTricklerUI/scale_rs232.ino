@@ -531,7 +531,7 @@ void readWeight()
     timeoutLogged = false;
     setRuntimeWeight(stableWeight);
     decimalPlaces = (stableDecimalPlaces > 0) ? stableDecimalPlaces : WEIGHT_DECIMALS;
-    strlcpy(weightUnit, stableUnit, sizeof(weightUnit));
+    setScaleUnit(stableUnit);
     lastScaleWeightReadTime = millis();
     weightCounter = stableCount;
     newWeightData = isTricklerRunning() || isCalibrationProfilePromptPending();

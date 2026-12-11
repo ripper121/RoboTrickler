@@ -61,6 +61,25 @@ void getTricklerRuntimeSnapshot(TricklerState &state, float &currentWeight)
   portEXIT_CRITICAL(&tricklerStateMux);
 }
 
+// The unit is written by the scale reader and read by the web server task, so
+// copy it under the same lock as the weight it belongs to. The stored suffix
+// carries a leading space for the display (" g", " gn"); callers get it bare.
+void getScaleUnitSnapshot(char *unit, size_t unitSize)
+{
+  char suffix[WEIGHT_UNIT_LEN];
+  portENTER_CRITICAL(&tricklerStateMux);
+  strlcpy(suffix, weightUnit, sizeof(suffix));
+  portEXIT_CRITICAL(&tricklerStateMux);
+  strlcpy(unit, (suffix[0] == ' ') ? suffix + 1 : suffix, unitSize);
+}
+
+void setScaleUnit(const char *unit)
+{
+  portENTER_CRITICAL(&tricklerStateMux);
+  strlcpy(weightUnit, unit, sizeof(weightUnit));
+  portEXIT_CRITICAL(&tricklerStateMux);
+}
+
 void setRuntimeWeight(float currentWeight)
 {
   portENTER_CRITICAL(&tricklerStateMux);

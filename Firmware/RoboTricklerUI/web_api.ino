@@ -210,8 +210,9 @@ void handleGetTricklerState()
 {
   // Polled frequently by the web UI, so build the small fixed-shape response in a
   // stack buffer instead of churning a JsonDocument + String on every request.
-  char response[64];
+  char response[96];
   char weightText[16];
+  char unit[WEIGHT_UNIT_LEN];
   uint8_t trickle = 0;
   TricklerState state;
   float currentWeight;
@@ -232,10 +233,14 @@ void handleGetTricklerState()
   {
     strlcpy(weightText, "null", sizeof(weightText));
   }
-  snprintf(response, sizeof(response), "{\"weight\":%s,\"running\":%s,\"trickle\":%u}",
+  // The unit as the scale last sent it: "g", "gn", or "" if its lines name none.
+  // Only these fixed strings are ever stored, so no JSON escaping is needed.
+  getScaleUnitSnapshot(unit, sizeof(unit));
+  snprintf(response, sizeof(response), "{\"weight\":%s,\"running\":%s,\"trickle\":%u,\"unit\":\"%s\"}",
            weightText,
            ((state == TRICKLER_RUNNING) || (state == TRICKLER_FINISHED)) ? "true" : "false",
-           (unsigned int)trickle);
+           (unsigned int)trickle,
+           unit);
   server.send(200, "application/json", response);
 }
 
